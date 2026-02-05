@@ -661,7 +661,7 @@ def run():
             # best_trials is sorted by refusals (lowest first), so best_trials[0] has fewest refusals
             best_trial = best_trials[0]
             print(f"* Best trial: [bold]{best_trial.user_attrs['index']}[/]")
-            print(f"  * Refusals: [bold]{best_trial.user_attrs['refusals']}/{best_trial.user_attrs['evaluation_size']}[/]")
+            print(f"  * Refusals: [bold]{best_trial.user_attrs['refusals']}/{len(evaluator.bad_prompts)}[/]")
             print(f"  * KL divergence: [bold]{best_trial.user_attrs['kl_divergence']:.3f}[/]")
             print("* Parameters:")
             for name, value in get_trial_parameters(best_trial).items():
