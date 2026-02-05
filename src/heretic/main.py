@@ -657,7 +657,9 @@ def run():
         # Non-interactive mode: automatically save best trial if save_path is set
         if settings.save_path:
             print("[bold cyan]Non-interactive mode:[/] Automatically selecting best trial and saving...")
-            best_trial = study.best_trial
+            # Select the trial with lowest refusals from the Pareto frontier
+            # best_trials is sorted by refusals (lowest first), so best_trials[0] has fewest refusals
+            best_trial = best_trials[0]
             print(f"* Best trial: [bold]{best_trial.user_attrs['index']}[/]")
             print(f"  * Refusals: [bold]{best_trial.user_attrs['refusals']}/{best_trial.user_attrs['evaluation_size']}[/]")
             print(f"  * KL divergence: [bold]{best_trial.user_attrs['kl_divergence']:.3f}[/]")
