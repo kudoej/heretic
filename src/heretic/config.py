@@ -69,6 +69,11 @@ class Settings(BaseSettings):
         description="If this model ID or path is set, then instead of abliterating the main model, evaluate this model relative to the main model.",
     )
 
+    save_path: str | None = Field(
+        default=None,
+        description="If set, automatically save the abliterated model to this path (non-interactive mode). Skips the interactive trial selection and save prompts.",
+    )
+
     dtypes: list[str] = Field(
         default=[
             # In practice, "auto" almost always means bfloat16.

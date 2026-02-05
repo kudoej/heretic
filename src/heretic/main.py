@@ -653,6 +653,35 @@ def run():
         print()
         print("[bold green]Optimization finished![/]")
         print()
+
+        # Non-interactive mode: automatically save best trial if save_path is set
+        if settings.save_path:
+            print("[bold cyan]Non-interactive mode:[/] Automatically selecting best trial and saving...")
+            best_trial = study.best_trial
+            print(f"* Best trial: [bold]{best_trial.user_attrs['index']}[/]")
+            print(f"  * Refusals: [bold]{best_trial.user_attrs['refusals']}/{best_trial.user_attrs['evaluation_size']}[/]")
+            print(f"  * KL divergence: [bold]{best_trial.user_attrs['kl_divergence']:.3f}[/]")
+            print("* Parameters:")
+            for name, value in get_trial_parameters(best_trial).items():
+                print(f"  * {name} = [bold]{value}[/]")
+
+            print("* Resetting model...")
+            model.reset_model()
+            print("* Abliterating...")
+            model.abliterate(
+                refusal_directions,
+                best_trial.user_attrs["direction_index"],
+                {
+                    k: AbliterationParameters(**v)
+                    for k, v in best_trial.user_attrs["parameters"].items()
+                },
+            )
+
+            print(f"\n* Saving model to: [bold]{settings.save_path}[/]")
+            save_model(model, settings.save_path, settings, strategy="merged")
+            print("[bold green]Model saved successfully![/]")
+            return
+
         print(
             (
                 "The following trials resulted in Pareto optimal combinations of refusals and KL divergence. "
