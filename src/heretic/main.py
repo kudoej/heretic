@@ -142,7 +142,9 @@ def save_model(
         model.model.save_pretrained(save_directory)
     else:
         merged_model = model.get_merged_model()
-        merged_model.save_pretrained(save_directory)
+        # Use save_original_format=False to avoid NotImplementedError
+        # in transformers' weight conversion for some model architectures
+        merged_model.save_pretrained(save_directory, save_original_format=False)
         del merged_model
         empty_cache()
 
